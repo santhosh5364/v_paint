@@ -1,0 +1,55 @@
+.estimate-form {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.estimate-form__field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.estimate-form__field label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.estimate-form__field input,
+.estimate-form__field select,
+.estimate-form__field textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  background: #fff;
+  color: var(--color-ink);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.estimate-form__field input:focus,
+.estimate-form__field select:focus,
+.estimate-form__field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.estimate-form__submit {
+  width: fit-content;
+  margin-top: 0.25rem;
+  border: 0;
+}
+
+.estimate-form__hint {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.estimate-form__hint a {
+  color: var(--color-accent-deep);
+  font-weight: 600;
+  border-bottom: 1px solid currentColor;
+}

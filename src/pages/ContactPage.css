@@ -1,0 +1,93 @@
+.contact-page {
+  position: relative;
+  padding: var(--space-xl) var(--space-md);
+  overflow: hidden;
+}
+
+.contact-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(242, 239, 232, 0.88), rgba(242, 239, 232, 0.94)),
+    url('/images/hero-living.jpg') center / cover no-repeat;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.contact-page__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(18rem, 24rem);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.contact-page__intro h1 {
+  font-size: var(--text-xl);
+  max-width: 14ch;
+}
+
+.contact-page__intro > p {
+  margin-top: var(--space-sm);
+  color: var(--color-ink-muted);
+  max-width: 42ch;
+}
+
+.contact-page__details {
+  list-style: none;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+  max-width: 32rem;
+}
+
+.contact-page__details li {
+  display: grid;
+  gap: 0.2rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-page__details span {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.contact-page__details strong {
+  font-weight: 500;
+  font-size: var(--text-sm);
+}
+
+.contact-page__details a {
+  color: var(--color-ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.contact-page__details a:hover {
+  color: var(--color-accent-deep);
+}
+
+.contact-page__phones {
+  display: inline;
+}
+
+.contact-page__channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 860px) {
+  .contact-page__inner {
+    grid-template-columns: 1fr;
+  }
+}

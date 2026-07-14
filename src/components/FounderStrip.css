@@ -1,0 +1,96 @@
+.founder-strip {
+  padding: var(--space-xl) var(--space-md);
+}
+
+.founder-strip__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(12rem, 18rem) 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+  padding: var(--space-lg);
+  background:
+    linear-gradient(135deg, rgba(13, 122, 95, 0.12), transparent 55%),
+    url('/images/gallery-office.jpg') center / cover no-repeat;
+  border: 1px solid var(--color-border);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.founder-strip__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(250, 248, 244, 0.96) 0%,
+    rgba(250, 248, 244, 0.92) 52%,
+    rgba(250, 248, 244, 0.78) 100%
+  );
+}
+
+.founder-strip__visual,
+.founder-strip__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.founder-strip__panel {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  color: #f5f2eb;
+  position: relative;
+  overflow: hidden;
+}
+
+.founder-strip__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55) saturate(0.9);
+}
+
+.founder-strip__panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(160deg, rgba(13, 122, 95, 0.45), rgba(10, 47, 39, 0.7)),
+    radial-gradient(circle at 80% 80%, rgba(196, 163, 90, 0.35), transparent 50%);
+}
+
+.founder-strip__initials {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.founder-strip__copy h2 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.founder-strip__copy p:last-child {
+  color: var(--color-ink-muted);
+  max-width: 48ch;
+}
+
+@media (max-width: 720px) {
+  .founder-strip__inner {
+    grid-template-columns: 1fr;
+    clip-path: none;
+  }
+
+  .founder-strip__panel {
+    max-width: 14rem;
+  }
+}

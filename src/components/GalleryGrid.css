@@ -1,0 +1,217 @@
+.gallery-grid {
+  position: relative;
+  padding: var(--space-xl) var(--space-md);
+  overflow: hidden;
+}
+
+.gallery-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(13, 122, 95, 0.14), transparent 35%),
+    radial-gradient(circle at 85% 70%, rgba(196, 163, 90, 0.16), transparent 40%);
+  pointer-events: none;
+}
+
+.gallery-grid__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.gallery-grid__intro {
+  max-width: 40rem;
+  margin-bottom: var(--space-lg);
+}
+
+.gallery-grid__intro h2 {
+  font-size: var(--text-xl);
+}
+
+.gallery-grid__intro p:last-child {
+  margin-top: var(--space-sm);
+  color: var(--color-ink-muted);
+}
+
+.gallery-grid__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.gallery-card__button {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  background: var(--c1);
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 92% 100%, 0 100%);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.gallery-card__button:hover {
+  transform: translateY(-6px);
+}
+
+.gallery-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.gallery-card__button:hover .gallery-card__photo {
+  transform: scale(1.08);
+}
+
+.gallery-card__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 35%, rgba(10, 18, 15, 0.82) 100%),
+    linear-gradient(20deg, color-mix(in srgb, var(--c2) 25%, transparent), transparent 45%);
+}
+
+.gallery-card__chips {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  display: flex;
+  gap: 0.35rem;
+  z-index: 1;
+}
+
+.gallery-card__chips i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.gallery-card__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-md);
+  color: #f7f4ee;
+  z-index: 1;
+}
+
+.gallery-card__room {
+  display: block;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  color: var(--color-gold);
+}
+
+.gallery-card__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  font-weight: 600;
+}
+
+.gallery-focus {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+}
+
+.gallery-focus__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(14, 22, 18, 0.65);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.gallery-focus__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 52rem);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.gallery-focus__photo {
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  object-fit: cover;
+}
+
+.gallery-focus__copy {
+  padding: var(--space-md);
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+}
+
+.gallery-focus__copy h3 {
+  font-size: var(--text-lg);
+}
+
+.gallery-focus__copy p:nth-of-type(2) {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.gallery-focus__palette {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.gallery-focus__palette span {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 1100px) {
+  .gallery-grid__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .gallery-grid__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-grid__list {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-focus__panel {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-focus__photo {
+    min-height: 14rem;
+    max-height: 16rem;
+  }
+}
